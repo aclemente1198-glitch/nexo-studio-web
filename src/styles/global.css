@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-primary: #10B981;
+  --color-surface: #0F172A;
+  --color-on-surface: #F8FAFC;
+  --color-surface-container: #1E293B;
+  --color-surface-container-high: #283548;
+  --color-on-surface-variant: #94A3B8;
+  --color-outline-variant: #334155;
+  --color-primary-container: #003824;
+  --color-on-primary-container: #6FFBBE;
+}
+
+/* ==========================================================================
+   Semantic Theme Tokens (WCAG AA >= 4.5:1 contrast in Light & Dark modes)
+   Light Mode is the default (:root); Dark Mode activates via .dark on <html>
+   ========================================================================== */
+:root {
+  --bg: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-elevated: #F1F5F9;
+  --tx: #0F172A;
+  --mu: #475569;
+  --ac: #1D4ED8;
+  --ac-soft: #DBEAFE;
+  --ac-on-soft: #1D4ED8;
+  --cta: #047857;
+  --cta-hover: #065F46;
+  --cta-text: #FFFFFF;
+  --success: #047857;
+  --bd: #E2E8F0;
+  --bd-strong: #CBD5E1;
+
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dark {
+  --bg: #0F172A;
+  --bg-subtle: #1E293B;
+  --bg-elevated: #283548;
+  --tx: #F8FAFC;
+  --mu: #94A3B8;
+  --ac: #10B981;
+  --ac-soft: #003824;
+  --ac-on-soft: #6FFBBE;
+  --cta: #047857;
+  --cta-hover: #065F46;
+  --cta-text: #FFFFFF;
+  --success: #34D399;
+  --bd: #334155;
+  --bd-strong: #475569;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--tx);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--bd-strong) transparent;
+    scrollbar-width: thin;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--tx);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 150ms ease-out, color 150ms ease-out;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--cta);
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero text reveal */
+@keyframes nexo-text-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nexo-reveal-line {
+  display: inline-block;
+  animation: nexo-text-reveal 600ms var(--ease-ui) both;
+}
+
+.nexo-reveal-delay-1 {
+  animation-delay: 60ms;
+}
+
+.nexo-reveal-delay-2 {
+  animation-delay: 160ms;
+}
+
+/* Editorial marquee */
+@keyframes nexo-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.nexo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: nexo-marquee 24s linear infinite;
+}
+
+/* Subtle architectural grid for hero showcase */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--tx) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--tx) 5%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Reduced motion: disable animations & smooth scroll cleanly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .nexo-reveal-line,
+  .nexo-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,1133 @@
+---
+import "../styles/global.css";
+import {
+  ArrowRight,
+  BadgeCheck,
+  CheckCircle2,
+  ClipboardCheck,
+  Clock,
+  Code2,
+  Gauge,
+  Globe,
+  MapPin,
+  MessageCircle,
+  Moon,
+  Plus,
+  Rocket,
+  ShieldCheck,
+  Sun,
+  Zap,
+} from "lucide-astro";
+import { siteConfig } from "../data/siteConfig";
+
+const {
+  meta,
+  brand,
+  header,
+  hero,
+  conversionFlow,
+  benefits,
+  architecture,
+  servicesAccordion,
+  comparison,
+  pricing,
+  process,
+  diagnosticForm,
+  faq,
+  marquee,
+  footer,
+  mobileStickyBar,
+} = siteConfig;
+
+const waUrl = `https://wa.me/${brand.phone}?text=${encodeURIComponent(brand.waMessage)}`;
+
+const iconMap: Record<string, any> = {
+  "map-pin": MapPin,
+  zap: Zap,
+  "message-circle": MessageCircle,
+  gauge: Gauge,
+  clock: Clock,
+  globe: Globe,
+  "shield-check": ShieldCheck,
+  "clipboard-check": ClipboardCheck,
+  "code-2": Code2,
+  rocket: Rocket,
+};
+---
+
+<!doctype html>
+<html lang={meta.lang} class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={meta.description} />
+    {meta.isDemo && <meta name="robots" content="noindex, nofollow" />}
+    <title>{meta.title}</title>
+
+    <!-- Prevent dark-mode flash (FOUC): Light Mode by default -->
+    <script is:inline>
+      try {
+        if (localStorage.getItem("nexo-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-[var(--bg)] text-[var(--tx)] font-sans antialiased">
+    <div class="min-h-screen flex flex-col">
+      <!-- =================================================================
+           BLOQUE 1: HEADER STICKY + HERO + ARQUITECTURA 4G + BENEFICIOS
+      ================================================================== -->
+      <header class="sticky top-0 z-50 border-b border-[var(--bd)] bg-[var(--bg)]/95 backdrop-blur-md transition-colors duration-150">
+        <div class="mx-auto grid h-20 max-w-7xl grid-cols-12 items-center gap-4 px-5 sm:px-8 lg:px-12">
+          <!-- Brand Logo (Framed cleanly in Dark Mode) -->
+          <div class="col-span-6 lg:col-span-3 flex items-center">
+            <a
+              href="#"
+              class="inline-flex min-h-[44px] items-center gap-3 rounded-md transition-opacity duration-150 hover:opacity-90"
+            >
+              <span class="inline-flex items-center justify-center transition-colors duration-150 dark:bg-white dark:px-2.5 dark:py-1 dark:rounded-md">
+                <img
+                  src={brand.logoPath}
+                  alt={brand.logoAlt}
+                  width="32"
+                  height="32"
+                  class="h-8 w-8 object-contain"
+                />
+              </span>
+              <span class="font-display text-sm font-bold tracking-[0.14em] uppercase text-[var(--tx)] whitespace-nowrap">
+                {brand.logoText}
+              </span>
+            </a>
+          </div>
+
+          <!-- Navigation Links -->
+          <nav
+            aria-label={header.navAriaLabel}
+            class="hidden lg:col-span-6 lg:flex items-center justify-center gap-10"
+          >
+            {
+              header.navLinks.map((link) => (
+                <a
+                  href={link.href}
+                  class="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[var(--mu)] transition-colors duration-150 hover:text-[var(--tx)] whitespace-nowrap"
+                >
+                  {link.label}
+                </a>
+              ))
+            }
+          </nav>
+
+          <!-- Theme Toggle + Primary CTA -->
+          <div class="col-span-6 lg:col-span-3 flex items-center justify-end gap-2.5">
+            <button
+              type="button"
+              id="theme-toggle"
+              aria-label={header.themeToggleAriaLabel}
+              aria-pressed="false"
+              class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[var(--bd)] bg-[var(--bg-subtle)] text-[var(--tx)] transition-colors duration-150 hover:bg-[var(--bg-elevated)] active:scale-95"
+            >
+              <Moon size={18} class="block dark:hidden" aria-hidden="true" />
+              <Sun size={18} class="hidden dark:block" aria-hidden="true" />
+            </button>
+
+            <a
+              href={header.ctaHref}
+              class="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-lg bg-[var(--cta)] px-4 sm:px-5 text-[15px] font-semibold text-white transition-all duration-150 hover:bg-[var(--cta-hover)] active:scale-[0.98] whitespace-nowrap"
+            >
+              <span class="sm:hidden">{header.ctaShort}</span>
+              <span class="hidden sm:inline">{header.ctaFull}</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1">
+        <!-- 1. HERO SECTION -->
+        <section
+          id="hero-section"
+          class="mx-auto max-w-7xl px-5 pt-14 pb-12 sm:px-8 lg:px-12 lg:pt-20 lg:pb-16"
+        >
+          <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 xl:col-span-10 flex flex-col gap-7">
+              <h1 class="font-display text-[32px] leading-[1.15] font-bold tracking-[-0.025em] text-[var(--tx)] sm:text-5xl lg:text-[62px] lg:leading-[1.08] overflow-hidden">
+                <span class="nexo-reveal-line nexo-reveal-delay-1">
+                  {hero.titleLine1}
+                </span>{" "}
+                <span class="nexo-reveal-line nexo-reveal-delay-2 text-[var(--ac)]">
+                  {hero.titleLine2}
+                </span>
+              </h1>
+
+              <p class="max-w-prose text-lg leading-relaxed text-[var(--mu)]">
+                {hero.subtitle}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href={hero.ctaPrimaryHref}
+                  class="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-lg bg-[var(--cta)] px-6 py-3 text-base font-semibold text-white transition-all duration-150 hover:bg-[var(--cta-hover)] active:scale-[0.98]"
+                >
+                  <MessageCircle size={18} class="shrink-0" aria-hidden="true" />
+                  <span>{hero.ctaPrimary}</span>
+                </a>
+
+                <div
+                  role="status"
+                  class="inline-flex min-h-[48px] flex-wrap items-center gap-2.5 rounded-lg border border-[var(--bd)] bg-[var(--bg-subtle)] px-4 py-2.5"
+                >
+                  <BadgeCheck size={19} class="shrink-0 text-[var(--tx)]" aria-hidden="true" />
+                  <span class="font-mono-tabular text-[13px] sm:text-sm font-medium text-[var(--tx)]">
+                    {hero.trustBadge}
+                  </span>
+                </div>
+
+                <a
+                  href={hero.ctaSecondaryHref}
+                  class="inline-flex min-h-[44px] items-center gap-1 text-base font-semibold text-[var(--ac)] transition-opacity duration-150 hover:underline active:opacity-80 whitespace-nowrap"
+                >
+                  {hero.ctaSecondary}
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. ARCHITECTURAL FLOW DIAGRAM & 4G TELEMETRY SHOWCASE -->
+        <section class="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12">
+          <div class="rounded-2xl border border-[var(--bd)] bg-[var(--bg-subtle)] p-6 lg:p-10">
+            <div class="grid grid-cols-12 items-center gap-6 lg:gap-8">
+              <!-- 3-Step Conversion Flow -->
+              <div class="col-span-12 lg:col-span-7 flex flex-col gap-5">
+                <div class="flex items-center">
+                  <span class="font-mono-tabular rounded border border-[var(--bd)] bg-[var(--bg)] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--ac)]">
+                    {conversionFlow.badge}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  {
+                    conversionFlow.steps.map((step) => {
+                      const StepIcon = iconMap[step.icon];
+                      const borderClass =
+                        step.highlight === "accent"
+                          ? "border-[var(--ac)]"
+                          : step.highlight === "cta"
+                            ? "border-[var(--success)]"
+                            : "border-[var(--bd)]";
+                      const tagColor =
+                        step.highlight === "cta"
+                          ? "text-[var(--success)] font-semibold"
+                          : step.highlight === "accent"
+                            ? "text-[var(--ac)] font-semibold"
+                            : "text-[var(--mu)]";
+                      const iconColor =
+                        step.highlight === "cta" ? "text-[var(--success)]" : "text-[var(--ac)]";
+                      return (
+                        <div class:list={["flex flex-col gap-2.5 rounded-xl border bg-[var(--bg)] p-5", borderClass]}>
+                          <div class="flex items-center justify-between">
+                            {StepIcon && <StepIcon size={22} class={iconColor} aria-hidden="true" />}
+                            <span class:list={["font-mono-tabular text-xs", tagColor]}>
+                              {step.tag}
+                            </span>
+                          </div>
+                          <h2 class="font-display text-base font-bold text-[var(--tx)]">
+                            {step.title}
+                          </h2>
+                          <p class="text-base leading-relaxed text-[var(--mu)]">
+                            {step.description}
+                          </p>
+                        </div>
+                      );
+                    })
+                  }
+                </div>
+              </div>
+
+              <!-- Ultra-lightweight 4G Performance Technical Card (Zero 1MB Base64 Bloat) -->
+              <div class="col-span-12 lg:col-span-5">
+                <aside
+                  aria-label={conversionFlow.telemetryCard.ariaLabel}
+                  class="bg-arch-grid overflow-hidden rounded-xl border border-[var(--bd)] bg-[var(--bg)]"
+                >
+                  <div class="flex items-center justify-between border-b border-[var(--bd)] bg-[var(--bg-subtle)] px-5 py-3.5">
+                    <div class="flex items-center gap-2.5">
+                      <span class="inline-flex items-center justify-center dark:bg-white dark:px-1.5 dark:py-0.5 dark:rounded">
+                        <img
+                          src={brand.logoPath}
+                          alt=""
+                          width="20"
+                          height="20"
+                          aria-hidden="true"
+                          class="h-5 w-5 object-contain"
+                        />
+                      </span>
+                      <span class="font-display text-xs font-bold tracking-[0.12em] uppercase text-[var(--tx)]">
+                        {brand.logoText}
+                      </span>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 font-mono-tabular text-[11px] font-semibold tracking-wider text-[var(--success)]">
+                      <span class="h-2 w-2 rounded-full bg-[var(--success)]" aria-hidden="true" />
+                      {conversionFlow.telemetryCard.statusLabel}
+                    </span>
+                  </div>
+
+                  <dl class="divide-y divide-[var(--bd)] px-5">
+                    {
+                      conversionFlow.telemetryCard.metrics.map((metric) => {
+                        const MetricIcon = iconMap[metric.icon];
+                        return (
+                          <div class="flex items-center justify-between gap-4 py-3.5">
+                            <dt class="flex items-center gap-3">
+                              <span
+                                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--bd)] bg-[var(--bg-subtle)] text-[var(--ac)]"
+                                aria-hidden="true"
+                              >
+                                {MetricIcon && <MetricIcon size={16} />}
+                              </span>
+                              <span class="text-sm font-medium text-[var(--mu)]">
+                                {metric.label}
+                              </span>
+                            </dt>
+                            <dd
+                              class:list={[
+                                "text-right text-sm font-bold text-[var(--tx)] sm:text-[15px]",
+                                metric.isNumeric ? "font-mono-tabular" : "font-display",
+                              ]}
+                            >
+                              {metric.value}
+                            </dd>
+                          </div>
+                        );
+                      })
+                    }
+                  </dl>
+
+                  <div class="flex items-center justify-between gap-3 border-t border-[var(--bd)] bg-[var(--bg-subtle)] px-5 py-3 text-xs font-medium text-[var(--mu)]">
+                    <span>{conversionFlow.telemetryCard.footerLabel}</span>
+                    <CheckCircle2 size={15} class="shrink-0 text-[var(--success)]" aria-hidden="true" />
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. CUSTOMER-BENEFIT FEATURES (3 CLEAN CARDS) -->
+        <section
+          id="beneficios"
+          class="scroll-mt-24 mx-auto max-w-7xl border-t border-[var(--bd)] px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
+        >
+          <div class="flex max-w-prose flex-col gap-3 pb-10">
+            <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ac)]">
+              {benefits.eyebrow}
+            </span>
+            <h2 class="font-display text-3xl font-bold tracking-[-0.02em] text-[var(--tx)] lg:text-5xl lg:leading-[1.12]">
+              {benefits.title}
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {
+              benefits.items.map((item) => {
+                const BenefitIcon = iconMap[item.icon];
+                return (
+                  <article class="lg:col-span-4 flex flex-col gap-4 rounded-2xl border border-[var(--bd)] bg-[var(--bg-subtle)] p-7 lg:p-8">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--bd)] bg-[var(--bg)] text-[var(--ac)]">
+                      {BenefitIcon && <BenefitIcon size={22} aria-hidden="true" />}
+                    </div>
+                    <h3 class="font-display text-xl font-bold leading-snug text-[var(--tx)]">
+                      {item.title}
+                    </h3>
+                    <p class="text-base leading-relaxed text-[var(--mu)]">
+                      {item.description}
+                    </p>
+                  </article>
+                );
+              })
+            }
+          </div>
+        </section>
+
+        <!-- =================================================================
+             BLOQUE 2: ARQUITECTURA (4 FASES), SERVICIOS, COMPARATIVA Y PLANES
+        ================================================================== -->
+
+        <!-- 4. 4-STAGE ARCHITECTURE BLUEPRINT -->
+        <section
+          id="arquitectura"
+          class="scroll-mt-24 mx-auto max-w-7xl border-t border-[var(--bd)] px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
+        >
+          <div class="flex max-w-3xl flex-col gap-4 pb-12">
+            <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ac)]">
+              {architecture.eyebrow}
+            </span>
+            <h2 class="font-display text-3xl font-bold tracking-[-0.02em] text-[var(--tx)] lg:text-5xl lg:leading-[1.12]">
+              {architecture.title}{" "}
+              <span class="text-[var(--ac)]">{architecture.titleAccent}</span>
+            </h2>
+            <p class="max-w-prose text-base sm:text-lg leading-relaxed text-[var(--mu)]">
+              {architecture.subtitle}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {
+              architecture.phases.map((phase) => {
+                const PhaseIcon = iconMap[phase.icon];
+                const toneClass =
+                  phase.tone === "cta" ? "text-[var(--success)]" : "text-[var(--ac)]";
+                return (
+                  <article class="flex h-full flex-col justify-between gap-6 rounded-2xl border border-[var(--bd)] bg-[var(--bg-subtle)] p-7">
+                    <div class="flex flex-col gap-4">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono-tabular text-xs font-semibold uppercase text-[var(--ac)]">
+                          {phase.phase}
+                        </span>
+                        {PhaseIcon && <PhaseIcon size={20} class:list={["shrink-0", toneClass]} aria-hidden="true" />}
+                      </div>
+                      <h3 class="font-display text-xl font-bold leading-snug text-[var(--tx)]">
+                        {phase.title}
+                      </h3>
+                      <p class="text-base leading-relaxed text-[var(--mu)]">
+                        {phase.description}
+                      </p>
+                    </div>
+                    <div class="border-t border-[var(--bd)] pt-4">
+                      <span class="font-mono-tabular text-sm font-semibold text-[var(--tx)]">
+                        {phase.metric}
+                      </span>
+                    </div>
+                  </article>
+                );
+              })
+            }
+          </div>
+        </section>
+
+        <!-- 5. SERVICES ACCORDION (01–04) -->
+        <section
+          id="servicios"
+          class="scroll-mt-24 mx-auto max-w-7xl border-t border-[var(--bd)] px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
+        >
+          <div class="grid grid-cols-12 gap-8 lg:gap-10">
+            <div class="col-span-12 lg:col-span-4 flex flex-col gap-4">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ac)]">
+                {servicesAccordion.eyebrow}
+              </span>
+              <h2 class="font-display text-3xl font-bold tracking-[-0.02em] text-[var(--tx)] lg:text-5xl lg:leading-[1.12]">
+                {servicesAccordion.title}
+              </h2>
+              <p class="max-w-prose text-base leading-relaxed text-[var(--mu)]">
+                {servicesAccordion.subtitle}
+              </p>
+            </div>
+
+            <div class="col-span-12 lg:col-span-8">
+              <div class="divide-y divide-[var(--bd)] border-y border-[var(--bd)]">
+                {
+                  servicesAccordion.items.map((item) => (
+                    <details
+                      name={servicesAccordion.groupName}
+                      open={item.defaultOpen || undefined}
+                      class="group py-7"
+                    >
+                      <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-6 rounded-sm transition-colors duration-150 hover:text-[var(--ac)]">
+                        <div class="flex items-center gap-5">
+                          <span class="font-mono-tabular shrink-0 text-base font-bold text-[var(--ac)]">
+                            {item.number}
+                          </span>
+                          <span class="font-display text-xl sm:text-2xl font-semibold text-[var(--tx)] group-hover:text-[var(--ac)] transition-colors duration-150">
+                            {item.title}
+                          </span>
+                        </div>
+                        <Plus
+                          size={22}
+                          class="shrink-0 text-[var(--mu)] transition-transform duration-200 group-open:rotate-45"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div class="max-w-prose pt-4 pl-10">
+                        <p class="text-base leading-relaxed text-[var(--mu)]">
+                          {item.description}
+                        </p>
+                      </div>
+                    </details>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. TECHNICAL COMPARISON MATRIX -->
+        <section
+          id="comparativa"
+          class="scroll-mt-24 mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24"
+        >
+          <div class="flex flex-col gap-8 rounded-2xl border border-[var(--bd)] bg-[var(--bg-subtle)] p-7 lg:p-12">
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ac)]">
+                {comparison.eyebrow}
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-[var(--tx)]">
+                {comparison.title}
+              </h2>
+            </div>
+
+            <div class="divide-y divide-[var(--bd)] border-t border-[var(--bd)]">
+              {
+                comparison.rows.map((row) => (
+                  <div class="grid grid-cols-1 items-center gap-3 py-4 md:grid-cols-12 md:gap-6">
+                    <span class="md:col-span-4 text-base font-medium text-[var(--tx)]">
+                      {row.metric}
+                    </span>
+                    <span
+                      class:list={[
+                        "md:col-span-4 text-base font-bold",
+                        row.isCta
+                          ? "text-[var(--success)]"
+                          : "font-mono-tabular text-[var(--ac)]",
+                      ]}
+                    >
+                      {row.nexo}
+                    </span>
+                    <span class="md:col-span-4 font-mono-tabular text-base text-[var(--mu)]">
+                      {row.traditional}
+                    </span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. PRICING SECTION (MONTHLY / ANNUAL TOGGLE + 3 OFFICIAL PLANS) -->
+        <section
+          id="planes"
+          class="scroll-mt-24 mx-auto max-w-7xl border-t border-[var(--bd)] px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
+        >
+          <div class="flex flex-col justify-between gap-6 pb-12 lg:flex-row lg:items-end">
+            <div class="flex max-w-prose flex-col gap-3">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ac)]">
+                {pricing.eyebrow}
+              </span>
+              <h2 class="font-display text-3xl font-bold tracking-[-0.02em] text-[var(--tx)] lg:text-5xl lg:leading-[1.12]">
+                {pricing.title}
+              </h2>
+              <p class="text-base leading-relaxed text-[var(--mu)]">
+                {pricing.subtitle}
+              </p>
+            </div>
+
+            <!-- Interactive Monthly / Yearly Toggle -->
+            <div
+              role="group"
+              aria-label={pricing.toggleAriaLabel}
+              class="inline-flex items-center gap-1.5 self-start rounded-lg border border-[var(--bd)] bg-[var(--bg-subtle)] p-1 lg:self-auto"
+            >
+              <button
+                type="button"
+                id="billing-monthly"
+                aria-pressed="true"
+                class="min-h-[44px] cursor-pointer rounded-md border border-[var(--bd)] bg-[var(--bg)] px-4 text-[15px] font-semibold text-[var(--tx)] transition-all duration-150 active:scale-[0.98]"
+              >
+                {pricing.monthlyLabel}
+              </button>
+              <button
+                type="button"
+                id="billing-yearly"
+                aria-pressed="false"
+                class="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border border-transparent px-4 text-[15px] font-semibold text-[var(--mu)] transition-all duration-150 hover:text-[var(--tx)] active:scale-[0.98]"
+              >
+                <span>{pricing.yearlyLabel}</span>
+                <span class="rounded-full bg-[var(--ac-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ac-on-soft)] whitespace-nowrap">
+                  {pricing.yearlyBadge}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+            {
+              pricing.plans.map((plan) => (
+                <div
+                  class:list={[
+                    "lg:col-span-4 flex flex-col justify-between gap-8 rounded-2xl p-7 lg:p-8",
+                    plan.featured
+                      ? "border-2 border-[var(--ac)] bg-[var(--bg)] dark:bg-[var(--bg-subtle)]"
+                      : "border border-[var(--bd)] bg-[var(--bg-subtle)]",
+                  ]}
+                >
+                  <div class="flex flex-col gap-4">
+                    <div class="flex items-center justify-between gap-3">
+                      <h3 class="font-display text-2xl font-bold text-[var(--tx)]">
+                        {plan.name}
+                      </h3>
+                      {plan.featured ? (
+                        <span class="rounded-full bg-[var(--ac)] px-3 py-1 text-xs font-semibold uppercase text-white dark:text-[#0F172A] whitespace-nowrap">
+                          {plan.badge}
+                        </span>
+                      ) : (
+                        <span class="text-xs font-semibold uppercase tracking-wide text-[var(--mu)] whitespace-nowrap">
+                          {plan.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    <p class="text-base text-[var(--mu)]">{plan.audience}</p>
+
+                    <div class="flex flex-col gap-1.5 pt-2">
+                      <div class="flex items-baseline gap-2">
+                        <span class="font-mono-tabular text-3xl font-bold text-[var(--tx)]">
+                          {plan.setupPrice}
+                        </span>
+                        <span class="text-base text-[var(--mu)]">
+                          {pricing.setupSuffix}
+                        </span>
+                      </div>
+                      <div class="flex items-baseline gap-1.5">
+                        <span class="text-base text-[var(--mu)]">
+                          {pricing.maintenancePrefix}
+                        </span>
+                        <span
+                          class="font-mono-tabular text-xl font-bold text-[var(--tx)]"
+                          data-price-monthly={plan.monthlyPrice}
+                          data-price-yearly={plan.yearlyPrice}
+                        >
+                          {plan.monthlyPrice}
+                        </span>
+                      </div>
+                      <p
+                        class="hidden font-mono-tabular text-sm font-semibold text-[var(--success)]"
+                        data-yearly-saving
+                      >
+                        {plan.yearlySaving}
+                      </p>
+                    </div>
+
+                    <ul class="flex flex-col gap-3 border-t border-[var(--bd)] pt-5 text-base text-[var(--tx)]">
+                      {plan.features.map((feat) => (
+                        <li class="flex items-start gap-2.5">
+                          <CheckCircle2
+                            size={19}
+                            class="mt-0.5 shrink-0 text-[var(--success)]"
+                            aria-hidden="true"
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {plan.featured ? (
+                    <a
+                      href="#formulario"
+                      data-select-plan={plan.id}
+                      class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[var(--cta)] px-5 text-base font-semibold text-white transition-all duration-150 hover:bg-[var(--cta-hover)] active:scale-[0.98]"
+                    >
+                      <span>{plan.ctaLabel}</span>
+                      <ArrowRight size={18} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <a
+                      href="#formulario"
+                      data-select-plan={plan.id}
+                      class="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-[var(--bd-strong)] bg-[var(--bg)] px-5 text-base font-semibold text-[var(--tx)] transition-all duration-150 hover:bg-[var(--bg-elevated)] active:scale-[0.98]"
+                    >
+                      {plan.ctaLabel}
+                    </a>
+                  )}
+                </div>
+              ))
+            }
+          </div>
+
+          <p class="pt-8 text-center text-base text-[var(--mu)]">
+            {pricing.paymentPrefix}{" "}
+            {
+              pricing.paymentMethods.map((method, index) => (
+                <>
+                  <strong class="font-semibold text-[var(--tx)]">{method}</strong>
+                  {index < pricing.paymentMethods.length - 2
+                    ? ", "
+                    : index === pricing.paymentMethods.length - 2
+                      ? " y "
+                      : "."}
+                </>
+              ))
+            }
+          </p>
+        </section>
+
+        <!-- =================================================================
+             BLOQUE 3: PROCESO 48H, FORMULARIO WHATSAPP, FAQ, MARQUEE, FOOTER
+        ================================================================== -->
+
+        <!-- 8. 48-HOUR EXECUTION TIMELINE -->
+        <section
+          id="proceso"
+          aria-label={process.timelineAriaLabel}
+          class="scroll-mt-24 mx-auto max-w-7xl border-t border-[var(--bd)] px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
+        >
+          <div class="flex max-w-3xl flex-col gap-4 pb-12">
+            <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ac)]">
+              {process.eyebrow}
+            </span>
+            <h2 class="font-display text-3xl font-bold tracking-[-0.02em] text-[var(--tx)] lg:text-5xl lg:leading-[1.12]">
+              {process.title}{" "}
+              <span class="text-[var(--ac)]">{process.titleAccent}</span>
+            </h2>
+            <p class="max-w-prose text-base sm:text-lg leading-relaxed text-[var(--mu)]">
+              {process.subtitle}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+            {
+              process.steps.map((step) => {
+                const StepIcon = iconMap[step.icon];
+                const toneClass =
+                  step.tone === "cta" ? "text-[var(--success)]" : "text-[var(--ac)]";
+                return (
+                  <article class="flex h-full flex-col justify-between gap-8 rounded-2xl border border-[var(--bd)] bg-[var(--bg-subtle)] p-7 lg:p-8">
+                    <div class="flex flex-col gap-4">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class:list={["font-mono-tabular text-xs font-semibold uppercase", toneClass]}>
+                          {step.time}
+                        </span>
+                        {StepIcon && <StepIcon size={20} class:list={["shrink-0", toneClass]} aria-hidden="true" />}
+                      </div>
+                      <h3 class="font-display text-xl sm:text-[22px] font-bold leading-snug text-[var(--tx)]">
+                        {step.title}
+                      </h3>
+                      <p class="text-base leading-relaxed text-[var(--mu)]">
+                        {step.description}
+                      </p>
+                    </div>
+                    <div class="border-t border-[var(--bd)] pt-4">
+                      <span class="font-mono-tabular text-sm font-semibold text-[var(--tx)]">
+                        {step.deliverable}
+                      </span>
+                    </div>
+                  </article>
+                );
+              })
+            }
+          </div>
+        </section>
+
+        <!-- 9. DIAGNOSTIC INTAKE FORM (CONNECTED DIRECTLY TO WHATSAPP) -->
+        <section
+          id="formulario"
+          class="scroll-mt-24 mx-auto max-w-7xl border-t border-[var(--bd)] px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
+        >
+          <div class="grid grid-cols-12 items-start gap-8 lg:gap-10">
+            <div class="col-span-12 lg:col-span-5 flex flex-col gap-7">
+              <div class="flex flex-col gap-3">
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ac)]">
+                  {diagnosticForm.eyebrow}
+                </span>
+                <h2 class="font-display text-3xl font-bold tracking-[-0.02em] text-[var(--tx)] lg:text-5xl lg:leading-[1.12]">
+                  {diagnosticForm.title}
+                </h2>
+                <p class="max-w-prose text-base leading-relaxed text-[var(--mu)]">
+                  {diagnosticForm.subtitle}
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-4 rounded-2xl border border-[var(--bd)] bg-[var(--bg-subtle)] p-7">
+                <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--mu)]">
+                  {diagnosticForm.checklistTitle}
+                </span>
+                <ul class="flex flex-col gap-4">
+                  {
+                    diagnosticForm.checklist.map((item) => (
+                      <li class="flex items-start gap-3">
+                        <CheckCircle2
+                          size={20}
+                          class="mt-0.5 shrink-0 text-[var(--success)]"
+                          aria-hidden="true"
+                        />
+                        <span class="text-base leading-relaxed text-[var(--tx)]">
+                          {item}
+                        </span>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-7">
+              <form
+                id="diagnostic-form"
+                data-phone={brand.phone}
+                data-intro={diagnosticForm.waTemplateIntro}
+                data-label-name={diagnosticForm.waFieldLabels.name}
+                data-label-business={diagnosticForm.waFieldLabels.business}
+                data-label-plan={diagnosticForm.waFieldLabels.plan}
+                data-label-notes={diagnosticForm.waFieldLabels.notes}
+                class="flex flex-col gap-6 rounded-2xl border border-[var(--bd)] bg-[var(--bg-subtle)] p-7 lg:p-10"
+              >
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  <div class="flex flex-col gap-2">
+                    <label for="nombre" class="text-base font-semibold text-[var(--tx)]">
+                      {diagnosticForm.fields.nameLabel}
+                    </label>
+                    <input
+                      id="nombre"
+                      name="nombre"
+                      type="text"
+                      required
+                      placeholder={diagnosticForm.fields.namePlaceholder}
+                      class="min-h-[48px] w-full rounded-lg border border-[var(--bd-strong)] bg-[var(--bg)] px-4 py-2.5 text-base text-[var(--tx)] placeholder:text-[var(--mu)] focus:border-[var(--ac)] focus:outline-none focus:ring-2 focus:ring-[var(--ac)]"
+                    />
+                  </div>
+
+                  <div class="flex flex-col gap-2">
+                    <label for="empresa" class="text-base font-semibold text-[var(--tx)]">
+                      {diagnosticForm.fields.businessLabel}
+                    </label>
+                    <input
+                      id="empresa"
+                      name="empresa"
+                      type="text"
+                      required
+                      placeholder={diagnosticForm.fields.businessPlaceholder}
+                      class="min-h-[48px] w-full rounded-lg border border-[var(--bd-strong)] bg-[var(--bg)] px-4 py-2.5 text-base text-[var(--tx)] placeholder:text-[var(--mu)] focus:border-[var(--ac)] focus:outline-none focus:ring-2 focus:ring-[var(--ac)]"
+                    />
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <label for="plan" class="text-base font-semibold text-[var(--tx)]">
+                    {diagnosticForm.fields.planLabel}
+                  </label>
+                  <select
+                    id="plan"
+                    name="plan"
+                    class="min-h-[48px] w-full rounded-lg border border-[var(--bd-strong)] bg-[var(--bg)] px-4 py-2.5 text-base text-[var(--tx)] focus:border-[var(--ac)] focus:outline-none focus:ring-2 focus:ring-[var(--ac)]"
+                  >
+                    {
+                      diagnosticForm.fields.planOptions.map((opt) => (
+                        <option value={opt}>{opt}</option>
+                      ))
+                    }
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <label for="objetivo" class="text-base font-semibold text-[var(--tx)]">
+                    {diagnosticForm.fields.notesLabel}
+                  </label>
+                  <textarea
+                    id="objetivo"
+                    name="objetivo"
+                    rows="3"
+                    placeholder={diagnosticForm.fields.notesPlaceholder}
+                    class="w-full rounded-lg border border-[var(--bd-strong)] bg-[var(--bg)] px-4 py-2.5 text-base text-[var(--tx)] placeholder:text-[var(--mu)] focus:border-[var(--ac)] focus:outline-none focus:ring-2 focus:ring-[var(--ac)]"
+                  ></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <button
+                    type="submit"
+                    class="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-[var(--cta)] px-6 py-3 text-base font-semibold text-white transition-all duration-150 hover:bg-[var(--cta-hover)] active:scale-[0.98] sm:w-auto"
+                  >
+                    <MessageCircle size={18} class="shrink-0" aria-hidden="true" />
+                    <span>{diagnosticForm.submitLabel}</span>
+                  </button>
+
+                  <span class="text-base text-[var(--mu)]">
+                    {diagnosticForm.responseNote}
+                  </span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. FAQ ACCORDION (NATIVE <details> + <summary>) -->
+        <section
+          id="preguntas"
+          class="scroll-mt-24 mx-auto max-w-7xl border-t border-[var(--bd)] px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
+        >
+          <div class="grid grid-cols-12 gap-8 lg:gap-10">
+            <div class="col-span-12 lg:col-span-4 flex flex-col gap-4">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ac)]">
+                {faq.eyebrow}
+              </span>
+              <h2 class="font-display text-3xl font-bold tracking-[-0.02em] text-[var(--tx)] lg:text-5xl lg:leading-[1.12]">
+                {faq.title}
+              </h2>
+              <p class="max-w-prose text-base leading-relaxed text-[var(--mu)]">
+                {faq.subtitle}
+              </p>
+            </div>
+
+            <div class="col-span-12 lg:col-span-8">
+              <div class="divide-y divide-[var(--bd)] border-y border-[var(--bd)]">
+                {
+                  faq.items.map((item) => (
+                    <details
+                      name={faq.groupName}
+                      open={item.defaultOpen || undefined}
+                      class="group py-6"
+                    >
+                      <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-6 rounded-sm transition-colors duration-150 hover:text-[var(--ac)]">
+                        <span class="font-display text-lg sm:text-xl font-semibold text-[var(--tx)] group-hover:text-[var(--ac)] transition-colors duration-150">
+                          {item.question}
+                        </span>
+                        <Plus
+                          size={20}
+                          class="shrink-0 text-[var(--mu)] transition-transform duration-200 group-open:rotate-45"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div class="max-w-prose pt-4">
+                        <p class="text-base leading-relaxed text-[var(--mu)]">
+                          {item.answer}
+                        </p>
+                      </div>
+                    </details>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. EDITORIAL MARQUEE -->
+        <section
+          aria-label={marquee.ariaLabel}
+          class="overflow-hidden border-y border-[var(--bd)] bg-[var(--bg-subtle)] py-6 transition-colors duration-150"
+        >
+          <div class="nexo-marquee-track">
+            <div class="flex items-center gap-12 pr-12 whitespace-nowrap">
+              {
+                marquee.phrases.map((phrase) => (
+                  <span
+                    class:list={[
+                      "font-display text-2xl sm:text-[28px] font-semibold",
+                      phrase.muted ? "text-[var(--mu)]" : "text-[var(--tx)]",
+                    ]}
+                  >
+                    {phrase.text}
+                  </span>
+                ))
+              }
+            </div>
+            <div class="flex items-center gap-12 pr-12 whitespace-nowrap" aria-hidden="true">
+              {
+                marquee.phrases.map((phrase) => (
+                  <span
+                    class:list={[
+                      "font-display text-2xl sm:text-[28px] font-semibold",
+                      phrase.muted ? "text-[var(--mu)]" : "text-[var(--tx)]",
+                    ]}
+                  >
+                    {phrase.text}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 12. EXECUTIVE #0F172A FOOTER -->
+      <footer class="border-t border-[#1E293B] bg-[#0F172A] pb-20 text-white md:pb-0">
+        <div class="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-12">
+          <div class="grid grid-cols-1 gap-8 border-b border-[#1E293B] pb-10 md:grid-cols-12">
+            <div class="md:col-span-4 flex flex-col gap-3">
+              <div class="inline-flex items-center gap-3">
+                <span class="inline-flex items-center justify-center rounded-md bg-white px-2.5 py-1">
+                  <img
+                    src={brand.logoPath}
+                    alt={brand.logoAlt}
+                    width="28"
+                    height="28"
+                    loading="lazy"
+                    class="h-7 w-7 object-contain"
+                  />
+                </span>
+                <span class="font-display text-sm font-bold tracking-[0.14em] uppercase text-white">
+                  {brand.logoText}
+                </span>
+              </div>
+              <p class="max-w-prose text-base leading-relaxed text-[#CBD5E1]">
+                {brand.tagline}
+              </p>
+            </div>
+
+            <div class="md:col-span-3 flex flex-col gap-1.5">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[#94A3B8]">
+                {footer.coverageHeading}
+              </span>
+              <p class="text-base text-white">{brand.location}</p>
+              <p class="text-base text-[#CBD5E1]">{brand.country}</p>
+            </div>
+
+            <div class="md:col-span-3 flex min-w-0 flex-col gap-1.5">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[#94A3B8]">
+                {footer.contactHeading}
+              </span>
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center font-mono-tabular text-base text-[#34D399] hover:underline"
+              >
+                {footer.whatsappPrefix} {brand.phoneDisplay}
+              </a>
+              <a
+                href={`mailto:${brand.email}`}
+                class="inline-flex min-h-[44px] items-center text-base text-[#CBD5E1] hover:text-white"
+              >
+                {brand.email}
+              </a>
+            </div>
+
+            <div class="md:col-span-2 flex flex-col gap-1.5">
+              <span class="text-xs font-semibold uppercase tracking-[0.08em] text-[#94A3B8]">
+                {footer.hoursHeading}
+              </span>
+              <p class="text-sm leading-relaxed text-[#CBD5E1]">
+                {brand.hours}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-6">
+            <span class="text-sm sm:text-base text-[#CBD5E1]">{footer.copyright}</span>
+            <div class="flex items-center gap-6">
+              {
+                footer.legalLinks.map((link) => (
+                  <a
+                    href={link.href}
+                    class="inline-flex min-h-[44px] items-center text-sm sm:text-base text-[#CBD5E1] hover:text-white"
+                  >
+                    {link.label}
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 13. MOBILE STICKY BOTTOM WHATSAPP BAR (< 768px, 48px button, appears after Hero exits) -->
+    <div
+      id="mobile-sticky-cta"
+      aria-hidden="true"
+      class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-[var(--bd)] bg-[var(--bg)]/95 p-2 opacity-0 pointer-events-none backdrop-blur-md transition-all duration-150 md:hidden"
+    >
+      <a
+        href={waUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[var(--cta)] px-4 text-base font-semibold text-white transition-colors duration-150 hover:bg-[var(--cta-hover)] active:scale-[0.98]"
+      >
+        <MessageCircle size={18} class="shrink-0" aria-hidden="true" />
+        <span>{mobileStickyBar.ctaLabel}</span>
+      </a>
+    </div>
+
+    <!-- Theme Toggle Script (< 15 lines) -->
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.setAttribute("aria-pressed", String(document.documentElement.classList.contains("dark")));
+        btn.addEventListener("click", () => {
+          const isDark = document.documentElement.classList.toggle("dark");
+          btn.setAttribute("aria-pressed", String(isDark));
+          try { localStorage.setItem("nexo-theme", isDark ? "dark" : "light"); } catch (e) {}
+        });
+      })();
+    </script>
+
+    <!-- Diagnostic Form -> WhatsApp Redirect Script (< 15 lines) -->
+    <script is:inline>
+      (() => {
+        const form = document.getElementById("diagnostic-form");
+        if (!form) return;
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const d = form.dataset;
+          const v = (id) => (document.getElementById(id)?.value || "").trim();
+          const lines = [d.intro, `${d.labelName}: ${v("nombre")}`, `${d.labelBusiness}: ${v("empresa")}`, `${d.labelPlan}: ${v("plan")}`];
+          if (v("objetivo")) lines.push(`${d.labelNotes}: ${v("objetivo")}`);
+          window.open(`https://wa.me/${d.phone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+        });
+      })();
+    </script>
+
+    <!-- Pricing Toggle, Plan Pre-Selection & Mobile Sticky Bar Observer -->
+    <script is:inline>
+      (() => {
+        const mBtn = document.getElementById("billing-monthly");
+        const yBtn = document.getElementById("billing-yearly");
+        const prices = document.querySelectorAll("[data-price-monthly]");
+        const savings = document.querySelectorAll("[data-yearly-saving]");
+        const setMode = (yearly) => {
+          if (!mBtn || !yBtn) return;
+          mBtn.setAttribute("aria-pressed", String(!yearly));
+          yBtn.setAttribute("aria-pressed", String(yearly));
+          mBtn.classList.toggle("bg-[var(--bg)]", !yearly);
+          mBtn.classList.toggle("border-[var(--bd)]", !yearly);
+          mBtn.classList.toggle("border-transparent", yearly);
+          mBtn.classList.toggle("text-[var(--tx)]", !yearly);
+          mBtn.classList.toggle("text-[var(--mu)]", yearly);
+          yBtn.classList.toggle("bg-[var(--bg)]", yearly);
+          yBtn.classList.toggle("border-[var(--bd)]", yearly);
+          yBtn.classList.toggle("border-transparent", !yearly);
+          yBtn.classList.toggle("text-[var(--tx)]", yearly);
+          yBtn.classList.toggle("text-[var(--mu)]", !yearly);
+          prices.forEach((n) => (n.textContent = n.dataset[yearly ? "priceYearly" : "priceMonthly"]));
+          savings.forEach((n) => n.classList.toggle("hidden", !yearly));
+        };
+        mBtn?.addEventListener("click", () => setMode(false));
+        yBtn?.addEventListener("click", () => setMode(true));
+
+        const planSelect = document.getElementById("plan");
+        document.querySelectorAll("[data-select-plan]").forEach((el) => {
+          el.addEventListener("click", () => {
+            if (!planSelect) return;
+            const target = el.dataset.selectPlan || "";
+            const match = Array.from(planSelect.options).find((o) => o.value.includes(target));
+            if (match) planSelect.value = match.value;
+          });
+        });
+
+        const heroEl = document.getElementById("hero-section");
+        const bar = document.getElementById("mobile-sticky-cta");
+        if (heroEl && bar && "IntersectionObserver" in window) {
+          new IntersectionObserver(
+            ([entry]) => {
+              const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+              bar.classList.toggle("translate-y-full", !show);
+              bar.classList.toggle("opacity-0", !show);
+              bar.classList.toggle("pointer-events-none", !show);
+              bar.setAttribute("aria-hidden", String(!show));
+            },
+            { threshold: 0 }
+          ).observe(heroEl);
+        }
+      })();
+    </script>
+  </body>
+</html>
